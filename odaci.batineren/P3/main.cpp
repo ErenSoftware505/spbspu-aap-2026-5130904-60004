@@ -19,7 +19,6 @@ namespace odaci
       }
     }
 
-    // Only whitespace is allowed after the last element.
     if (!input.eof())
     {
       input >> std::ws;
@@ -125,7 +124,6 @@ int main(int argc, char* argv[])
   constexpr std::size_t stackCapacity = 10000;
   const std::size_t maxElements = useStack ? stackCapacity : (std::numeric_limits< std::size_t >::max)() / sizeof(int);
 
-  // Check the limit before multiplying, so the element count cannot overflow.
   if (colCount != 0 && rowCount > maxElements / colCount)
   {
     std::cerr << "Matrix is too large\n";
@@ -139,7 +137,6 @@ int main(int argc, char* argv[])
   }
 
   const std::size_t total = rowCount * colCount;
-  // unique_ptr releases the heap array automatically when main returns.
   const std::unique_ptr< int[] > matrix(new (std::nothrow) int[total]);
   if (!matrix)
   {
