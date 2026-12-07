@@ -101,6 +101,13 @@ int main()
     return 1;
   }
 
+  if (length == 0 && character == EOF)
+  {
+    std::free(input);
+    std::fputs("No input provided\n", stderr);
+    return 1;
+  }
+
   char output[odaci::topCount + 1];
   const int outputLength = odaci::mostFrequent(input, length, output);
   std::free(input);
