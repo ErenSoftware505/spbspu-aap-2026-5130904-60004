@@ -56,7 +56,7 @@ namespace odaci
     }
 
     int processMatrix(std::ifstream& input, int* matrix, std::size_t rows,
-        std::size_t cols, const char* outputPath)
+        std::size_t cols, const char* output_path)
     {
         if (!readMatrix(input, matrix, rows * cols))
         {
@@ -66,7 +66,7 @@ namespace odaci
         const bool isLower = isLowerTriangular(matrix, rows, cols);
         input.close();
 
-        std::ofstream output(outputPath);
+        std::ofstream output(output_path);
         if (!output)
         {
             std::cerr << "Cannot open output file\n";
@@ -107,8 +107,8 @@ int main(int argc, char* argv[])
         return 2;
     }
 
-    int rows;
-    int cols;
+    int rows = 0;
+    int cols = 0;
     if (!(input >> rows >> cols))
     {
         std::cerr << "Invalid matrix dimensions\n";
@@ -142,7 +142,7 @@ int main(int argc, char* argv[])
 
     const std::size_t total = rowCount * colCount;
     // unique_ptr releases the heap array automatically when main returns.
-    std::unique_ptr<int[]> matrix(new (std::nothrow) int[total]);
+    const std::unique_ptr<int[]> matrix(new (std::nothrow) int[total]);
     if (!matrix)
     {
         std::cerr << "Memory allocation failed\n";
