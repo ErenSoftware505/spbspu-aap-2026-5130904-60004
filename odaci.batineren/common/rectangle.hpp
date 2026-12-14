@@ -1,7 +1,7 @@
 #ifndef RECTANGLE_HPP
 #define RECTANGLE_HPP
 
-#include <cloneable-shape.hpp>
+#include "cloneable-shape.hpp"
 
 namespace odaci
 {

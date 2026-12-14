@@ -1,5 +1,5 @@
-#include <rectangle.hpp>
-#include <shape-utils.hpp>
+#include "rectangle.hpp"
+#include "shape-utils.hpp"
 
 odaci::Rectangle::Rectangle(const rectangle_t& frame):
   frame_(frame)

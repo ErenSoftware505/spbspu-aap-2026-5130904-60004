@@ -1,9 +1,9 @@
-#include <polygon.hpp>
+#include "polygon.hpp"
 #include <algorithm>
 #include <cmath>
 #include <stdexcept>
 #include <utility>
-#include <shape-utils.hpp>
+#include "shape-utils.hpp"
 
 odaci::Polygon::Polygon(std::initializer_list< point_t > vertices):
   Polygon(std::vector< point_t >(vertices))
@@ -33,9 +33,9 @@ odaci::Polygon::Polygon(std::vector< point_t > vertices):
   {
     throw std::invalid_argument("Invalid polygon area");
   }
-  center_.x = origin.x + center_.x / (3.0 * twiceArea);
-  center_.y = origin.y + center_.y / (3.0 * twiceArea);
-  area_ = std::abs(twiceArea) / 2.0;
+  center_.x = origin.x + center_.x / (3 * twiceArea);
+  center_.y = origin.y + center_.y / (3 * twiceArea);
+  area_ = std::abs(twiceArea) / 2;
 }
 
 double odaci::Polygon::getArea() const
@@ -56,7 +56,7 @@ odaci::rectangle_t odaci::Polygon::getFrameRect() const
     bottom = std::min(bottom, vertex.y);
     top = std::max(top, vertex.y);
   }
-  return {right - left, top - bottom, {left + (right - left) / 2.0, bottom + (top - bottom) / 2.0}};
+  return {right - left, top - bottom, {left + (right - left) / 2, bottom + (top - bottom) / 2}};
 }
 
 void odaci::Polygon::move(const point_t& pos)
