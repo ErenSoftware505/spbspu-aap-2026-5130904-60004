@@ -3,7 +3,7 @@
 
 #include <cstddef>
 #include <memory>
-#include <cloneable-shape.hpp>
+#include "../common/cloneable-shape.hpp"
 
 namespace odaci
 {
