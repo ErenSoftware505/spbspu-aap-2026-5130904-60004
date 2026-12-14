@@ -11,7 +11,7 @@ namespace
   void printFrame(std::ostream& out, const odaci::rectangle_t& frame)
   {
     out << frame.pos.x - frame.width / 2.0 << ' ' << frame.pos.y - frame.height / 2.0 << ' '
-      << frame.pos.x + frame.width / 2.0 << ' ' << frame.pos.y + frame.height / 2.0;
+        << frame.pos.x + frame.width / 2.0 << ' ' << frame.pos.y + frame.height / 2.0;
   }
 }
 

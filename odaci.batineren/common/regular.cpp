@@ -5,8 +5,8 @@
 
 namespace
 {
-  std::vector< odaci::point_t > makeVertices(const odaci::point_t& center, const odaci::point_t& vertex,
-      std::size_t count)
+  std::vector< odaci::point_t > makeVertices(
+      const odaci::point_t& center, const odaci::point_t& vertex, std::size_t count)
   {
     if (count < 3)
     {
