@@ -2,7 +2,7 @@
 #define REGULAR_HPP
 
 #include <cstddef>
-#include <polygon.hpp>
+#include "polygon.hpp"
 
 namespace odaci
 {

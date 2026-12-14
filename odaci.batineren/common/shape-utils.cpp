@@ -1,4 +1,4 @@
-#include <shape-utils.hpp>
+#include "shape-utils.hpp"
 #include <algorithm>
 #include <cmath>
 #include <iomanip>
@@ -10,8 +10,8 @@ namespace
 {
   void printFrame(std::ostream& out, const odaci::rectangle_t& frame)
   {
-    out << frame.pos.x - frame.width / 2.0 << ' ' << frame.pos.y - frame.height / 2.0 << ' '
-        << frame.pos.x + frame.width / 2.0 << ' ' << frame.pos.y + frame.height / 2.0;
+    out << frame.pos.x - frame.width / 2 << ' ' << frame.pos.y - frame.height / 2 << ' '
+        << frame.pos.x + frame.width / 2 << ' ' << frame.pos.y + frame.height / 2;
   }
 }
 
@@ -44,19 +44,19 @@ void odaci::showShapes(std::ostream& out, Shape* const* shapes, std::size_t coun
   if (count != 0)
   {
     const rectangle_t first = shapes[0]->getFrameRect();
-    double left = first.pos.x - first.width / 2.0;
-    double right = first.pos.x + first.width / 2.0;
-    double bottom = first.pos.y - first.height / 2.0;
-    double top = first.pos.y + first.height / 2.0;
+    double left = first.pos.x - first.width / 2;
+    double right = first.pos.x + first.width / 2;
+    double bottom = first.pos.y - first.height / 2;
+    double top = first.pos.y + first.height / 2;
     for (std::size_t i = 0; i < count; ++i)
     {
       const rectangle_t frame = shapes[i]->getFrameRect();
       out << ' ' << shapes[i]->getArea() << ' ';
       printFrame(out, frame);
-      left = std::min(left, frame.pos.x - frame.width / 2.0);
-      right = std::max(right, frame.pos.x + frame.width / 2.0);
-      bottom = std::min(bottom, frame.pos.y - frame.height / 2.0);
-      top = std::max(top, frame.pos.y + frame.height / 2.0);
+      left = std::min(left, frame.pos.x - frame.width / 2);
+      right = std::max(right, frame.pos.x + frame.width / 2);
+      bottom = std::min(bottom, frame.pos.y - frame.height / 2);
+      top = std::max(top, frame.pos.y + frame.height / 2);
     }
     out << ' ' << left << ' ' << bottom << ' ' << right << ' ' << top;
   }
@@ -65,6 +65,8 @@ void odaci::showShapes(std::ostream& out, Shape* const* shapes, std::size_t coun
 
 int odaci::demonstrate(std::istream& in, std::ostream& out, Shape* const* shapes, std::size_t count)
 {
+  out << std::fixed << std::setprecision(1);
+  showShapes(out, shapes, count);
   point_t pivot = {};
   double factor = 0.0;
   if (!(in >> pivot.x >> pivot.y >> factor) || !std::isfinite(pivot.x) || !std::isfinite(pivot.y))
@@ -72,8 +74,6 @@ int odaci::demonstrate(std::istream& in, std::ostream& out, Shape* const* shapes
     throw std::invalid_argument("Expected x y scale");
   }
   requirePositive(factor);
-  out << std::fixed << std::setprecision(1);
-  showShapes(out, shapes, count);
   for (std::size_t i = 0; i < count; ++i)
   {
     scaleAround(*shapes[i], pivot, factor);

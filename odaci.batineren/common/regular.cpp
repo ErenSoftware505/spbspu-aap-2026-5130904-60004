@@ -1,7 +1,7 @@
-#include <regular.hpp>
+#include "regular.hpp"
 #include <cmath>
 #include <stdexcept>
-#include <shape-utils.hpp>
+#include "shape-utils.hpp"
 
 namespace
 {
@@ -15,7 +15,7 @@ namespace
     const double dx = vertex.x - center.x;
     const double dy = vertex.y - center.y;
     odaci::requirePositive(std::hypot(dx, dy));
-    const double step = 2.0 * std::acos(-1.0) / static_cast< double >(count);
+    const double step = 2 * std::acos(-1) / static_cast< double >(count);
     std::vector< odaci::point_t > vertices;
     vertices.reserve(count);
     for (std::size_t i = 0; i < count; ++i)
